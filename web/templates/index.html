@@ -1,19 +1,106 @@
+
 {% extends "base.html" %}
 
-{% block title %}CalcMaster | Home{% endblock %}
+{% block title %}CalcMaster | All-in-One Calculator{% endblock %}
 
 {% block content %}
 
-<section class="calculator">
-    <h2>All-in-One Calculator</h2>
+<section class="calculator-app">
 
-    <p>
-        Welcome to CalcMaster. Your calculations, made simple.
-    </p>
-
-    <div id="calculator">
-        <p>Calculator interface coming next.</p>
+    <div class="calculator-header">
+        <h2>CalcMaster</h2>
+        <p>Your calculations, made simple.</p>
     </div>
+
+    <div class="calculator-card">
+
+        <div class="calculator-display">
+            <div id="previous-display" class="previous-display"></div>
+
+            <div id="current-display" class="current-display">
+                0
+            </div>
+        </div>
+
+        <div class="calculator-buttons">
+
+            <button type="button" class="calculator-button utility" data-action="clear">
+                AC
+            </button>
+
+            <button type="button" class="calculator-button utility" data-action="delete">
+                DEL
+            </button>
+
+            <button type="button" class="calculator-button operator" data-operation="divide">
+                ÷
+            </button>
+
+            <button type="button" class="calculator-button operator" data-operation="multiply">
+                ×
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="7">
+                7
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="8">
+                8
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="9">
+                9
+            </button>
+
+            <button type="button" class="calculator-button operator" data-operation="subtract">
+                −
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="4">
+                4
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="5">
+                5
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="6">
+                6
+            </button>
+
+            <button type="button" class="calculator-button operator" data-operation="add">
+                +
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="1">
+                1
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="2">
+                2
+            </button>
+
+            <button type="button" class="calculator-button number" data-number="3">
+                3
+            </button>
+
+            <button type="button" class="calculator-button equals" data-action="calculate">
+                =
+            </button>
+
+            <button type="button" class="calculator-button number zero" data-number="0">
+                0
+            </button>
+
+            <button type="button" class="calculator-button number" data-action="decimal">
+                .
+            </button>
+
+        </div>
+
+    </div>
+
 </section>
 
 {% endblock %}
+
