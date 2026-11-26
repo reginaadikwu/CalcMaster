@@ -100,7 +100,36 @@
 
     </div>
 
+    <!-- Calculation History -->
+    <section class="history-card">
+
+        <div class="history-header">
+            <div>
+                <h3>Calculation History</h3>
+                <p>Your recent calculations</p>
+            </div>
+
+            <button
+                type="button"
+                id="clear-history"
+                class="history-clear-button"
+            >
+                Clear All
+            </button>
+        </div>
+
+        <div
+            id="history-list"
+            class="history-list"
+            aria-live="polite"
+        >
+            <p class="history-message">
+                Loading calculation history...
+            </p>
+        </div>
+
+    </section>
+
 </section>
 
 {% endblock %}
-
