@@ -93,7 +93,7 @@ def cosine(angle, mode="degrees"):
 
 def tangent(angle, mode="degrees"):
     """Calculate the tangent of an angle."""
-    radians = _to_radians(angle)
+    radians = _to_radians(angle, mode)
 
     if math.isclose(math.cos(radians), 0.0, abs_tol=1e-12):
         raise CalculationError("Tangent is undefined at this angle.")
