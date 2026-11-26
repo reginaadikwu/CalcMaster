@@ -142,12 +142,10 @@ document.addEventListener("DOMContentLoaded", () => {
      * Enter a digit.
      */
     function enterNumber(number) {
-        if (awaitingNextInput || calculationFinished) {
+        if (awaitingNextInput || calculationFinished || currentInput === "0") {
             currentInput = number;
             awaitingNextInput = false;
             calculationFinished = false;
-        } else if (currentInput === "0") {
-            currentInput = number;
         } else {
             currentInput += number;
         }
@@ -254,7 +252,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             currentInput = String(data.result);
-            previousDisplay.textContent =
+
+            const expression =
                 `${previousInput} ${getOperationSymbol(operation)} ${b} =`;
 
             previousInput = null;
@@ -263,6 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
             calculationFinished = true;
 
             updateDisplay();
+            previousDisplay.textContent = expression;
 
             return true;
 
