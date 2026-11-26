@@ -1,4 +1,3 @@
-
 "use strict";
 
 /**
@@ -13,7 +12,9 @@ function getCSRFToken() {
         'meta[name="csrf-token"]'
     );
 
-    return tokenElement ? tokenElement.getAttribute("content") : "";
+    return tokenElement
+        ? tokenElement.getAttribute("content")
+        : "";
 }
 
 /**
@@ -86,3 +87,292 @@ async function apiRequestJSON(url, method = "GET", body = null) {
 
     return apiRequest(url, options);
 }
+
+
+/* =========================================
+   CALCMASTER CALCULATOR
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const currentDisplay = document.getElementById("current-display");
+    const previousDisplay = document.getElementById("previous-display");
+    const buttons = document.querySelector(".calculator-buttons");
+
+    // Stop if the calculator elements are not on this page.
+    if (!currentDisplay || !previousDisplay || !buttons) {
+        return;
+    }
+
+    // Calculator state.
+    let currentInput = "0";
+    let previousInput = null;
+    let selectedOperation = null;
+    let awaitingNextInput = false;
+    let calculationFinished = false;
+
+    /**
+     * Update the calculator display.
+     */
+    function updateDisplay() {
+        currentDisplay.textContent = currentInput;
+
+        if (previousInput !== null && selectedOperation) {
+            previousDisplay.textContent =
+                `${previousInput} ${getOperationSymbol(selectedOperation)}`;
+        } else {
+            previousDisplay.textContent = "";
+        }
+    }
+
+    /**
+     * Convert operation names to display symbols.
+     */
+    function getOperationSymbol(operation) {
+        const symbols = {
+            add: "+",
+            subtract: "−",
+            multiply: "×",
+            divide: "÷"
+        };
+
+        return symbols[operation] || operation;
+    }
+
+    /**
+     * Enter a digit.
+     */
+    function enterNumber(number) {
+        if (awaitingNextInput || calculationFinished) {
+            currentInput = number;
+            awaitingNextInput = false;
+            calculationFinished = false;
+        } else if (currentInput === "0") {
+            currentInput = number;
+        } else {
+            currentInput += number;
+        }
+
+        updateDisplay();
+    }
+
+    /**
+     * Enter a decimal point.
+     */
+    function enterDecimal() {
+        if (awaitingNextInput || calculationFinished) {
+            currentInput = "0.";
+            awaitingNextInput = false;
+            calculationFinished = false;
+        } else if (!currentInput.includes(".")) {
+            currentInput += ".";
+        }
+
+        updateDisplay();
+    }
+
+    /**
+     * Delete the last digit.
+     */
+    function deleteDigit() {
+        if (awaitingNextInput || calculationFinished) {
+            return;
+        }
+
+        if (currentInput.length <= 1 || currentInput === "-0") {
+            currentInput = "0";
+        } else {
+            currentInput = currentInput.slice(0, -1);
+
+            if (currentInput === "-") {
+                currentInput = "0";
+            }
+        }
+
+        updateDisplay();
+    }
+
+    /**
+     * Reset the calculator.
+     */
+    function clearCalculator() {
+        currentInput = "0";
+        previousInput = null;
+        selectedOperation = null;
+        awaitingNextInput = false;
+        calculationFinished = false;
+
+        updateDisplay();
+    }
+
+    /**
+     * Select an arithmetic operation.
+     */
+    async function selectOperation(operation) {
+        if (selectedOperation && !awaitingNextInput) {
+            const success = await calculateResult();
+
+            if (!success) {
+                return;
+            }
+        }
+
+        previousInput = currentInput;
+        selectedOperation = operation;
+        awaitingNextInput = true;
+        calculationFinished = false;
+
+        updateDisplay();
+    }
+
+    /**
+     * Calculate using the existing Flask backend.
+     */
+    async function calculateResult() {
+        if (previousInput === null || !selectedOperation) {
+            return false;
+        }
+
+        const a = Number(previousInput);
+        const b = Number(currentInput);
+        const operation = selectedOperation;
+
+        try {
+            const data = await apiRequestJSON(
+                "/api/calculate",
+                "POST",
+                {
+                    operation,
+                    a,
+                    b
+                }
+            );
+
+            if (!data || data.success !== true) {
+                throw new Error(
+                    data?.error || "Calculation failed."
+                );
+            }
+
+            currentInput = String(data.result);
+            previousDisplay.textContent =
+                `${previousInput} ${getOperationSymbol(operation)} ${b} =`;
+
+            previousInput = null;
+            selectedOperation = null;
+            awaitingNextInput = true;
+            calculationFinished = true;
+
+            updateDisplay();
+
+            return true;
+
+        } catch (error) {
+            currentDisplay.textContent = "Error";
+            previousDisplay.textContent = error.message;
+
+            currentInput = "0";
+            previousInput = null;
+            selectedOperation = null;
+            awaitingNextInput = true;
+            calculationFinished = false;
+
+            return false;
+        }
+    }
+
+    /**
+     * Handle calculator button clicks.
+     */
+    buttons.addEventListener("click", async (event) => {
+        const button = event.target.closest("button");
+
+        if (!button || !buttons.contains(button)) {
+            return;
+        }
+
+        // Number buttons.
+        if (button.dataset.number !== undefined) {
+            enterNumber(button.dataset.number);
+            return;
+        }
+
+        // Arithmetic buttons.
+        if (button.dataset.operation) {
+            await selectOperation(button.dataset.operation);
+            return;
+        }
+
+        // Other buttons.
+        switch (button.dataset.action) {
+            case "clear":
+                clearCalculator();
+                break;
+
+            case "delete":
+                deleteDigit();
+                break;
+
+            case "decimal":
+                enterDecimal();
+                break;
+
+            case "calculate":
+                await calculateResult();
+                break;
+        }
+    });
+
+    /**
+     * Keyboard support.
+     */
+    document.addEventListener("keydown", async (event) => {
+        const key = event.key;
+
+        // Numbers.
+        if (/^[0-9]$/.test(key)) {
+            enterNumber(key);
+            return;
+        }
+
+        // Decimal.
+        if (key === ".") {
+            enterDecimal();
+            return;
+        }
+
+        // Delete.
+        if (key === "Backspace") {
+            event.preventDefault();
+            deleteDigit();
+            return;
+        }
+
+        // Clear.
+        if (key === "Escape") {
+            clearCalculator();
+            return;
+        }
+
+        // Equals.
+        if (key === "Enter" || key === "=") {
+            event.preventDefault();
+            await calculateResult();
+            return;
+        }
+
+        // Arithmetic operators.
+        const operations = {
+            "+": "add",
+            "-": "subtract",
+            "*": "multiply",
+            "/": "divide"
+        };
+
+        if (operations[key]) {
+            await selectOperation(operations[key]);
+        }
+    });
+
+    // Initialize the display.
+    updateDisplay();
+});
