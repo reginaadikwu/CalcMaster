@@ -1,0 +1,364 @@
+/* =========================================
+   CalcMaster - Main Stylesheet
+   ========================================= */
+
+/* ---------- Global Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --surface: #151e30;
+    --surface-light: #1d2940;
+    --number-button: #202c42;
+    --number-hover: #2b3a55;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: rgba(255, 255, 255, 0.07);
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(99, 102, 241, 0.12),
+            transparent 45%
+        ),
+        var(--background);
+
+    color: var(--text-primary);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 32px 16px;
+}
+
+/* ---------- Main Application ---------- */
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.calculator-app {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* ---------- Header ---------- */
+
+.calculator-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.calculator-header h2 {
+    font-size: 2rem;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #a5b4fc
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.calculator-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ---------- Calculator Card ---------- */
+
+.calculator-card {
+    background: rgba(21, 30, 48, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(99, 102, 241, 0.05);
+
+    backdrop-filter: blur(20px);
+}
+
+/* ---------- Calculator Display ---------- */
+
+.calculator-display {
+    min-height: 140px;
+
+    background: #0c1424;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+
+    padding: 22px 20px;
+    margin-bottom: 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    overflow: hidden;
+}
+
+.previous-display {
+    width: 100%;
+    min-height: 25px;
+
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 8px;
+}
+
+.current-display {
+    width: 100%;
+
+    color: var(--text-primary);
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    text-align: right;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* ---------- Button Grid ---------- */
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* ---------- Base Button ---------- */
+
+.calculator-button {
+    min-width: 0;
+    height: 68px;
+
+    border: 1px solid transparent;
+    border-radius: 18px;
+
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-family: inherit;
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Number Buttons ---------- */
+
+.calculator-button.number {
+    background: var(--number-button);
+    border-color: rgba(255, 255, 255, 0.035);
+}
+
+.calculator-button.number:hover {
+    background: var(--number-hover);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Utility Buttons ---------- */
+
+.calculator-button.utility {
+    background: #29364d;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+}
+
+.calculator-button.utility:hover {
+    background: #35445e;
+}
+
+/* ---------- Operator Buttons ---------- */
+
+.calculator-button.operator {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    border-color: rgba(99, 102, 241, 0.12);
+
+    font-size: 1.6rem;
+}
+
+.calculator-button.operator:hover {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(129, 140, 248, 0.3);
+}
+
+/* ---------- Equals Button ---------- */
+
+.calculator-button.equals {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #4f46e5
+    );
+
+    color: white;
+    font-size: 1.8rem;
+
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+}
+
+.calculator-button.equals:hover {
+    background: linear-gradient(
+        135deg,
+        #818cf8,
+        #6366f1
+    );
+
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+/* ---------- Zero Button ---------- */
+
+.calculator-button.zero {
+    grid-column: span 2;
+}
+
+/* ---------- Button Interactions ---------- */
+
+.calculator-button:hover {
+    transform: translateY(-2px);
+}
+
+.calculator-button:active {
+    transform: scale(0.96);
+}
+
+/* Keyboard focus accessibility */
+
+.calculator-button:focus-visible {
+    outline: 3px solid var(--accent-hover);
+    outline-offset: 3px;
+}
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 16px 12px;
+    }
+
+    .calculator-app {
+        max-width: 400px;
+    }
+
+    .calculator-header {
+        margin-bottom: 20px;
+    }
+
+    .calculator-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .calculator-card {
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .calculator-display {
+        min-height: 125px;
+        padding: 18px 16px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+    }
+
+    .calculator-buttons {
+        gap: 10px;
+    }
+
+    .calculator-button {
+        height: 62px;
+        border-radius: 15px;
+        font-size: 1.2rem;
+    }
+
+    .calculator-button.operator {
+        font-size: 1.45rem;
+    }
+
+    .calculator-button.equals {
+        font-size: 1.6rem;
+    }
+}
+
+/* ---------- Smaller Devices ---------- */
+
+@media (max-width: 350px) {
+
+    .calculator-card {
+        padding: 14px;
+    }
+
+    .calculator-buttons {
+        gap: 8px;
+    }
+
+    .calculator-button {
+        height: 54px;
+        border-radius: 12px;
+    }
+
+    .calculator-display {
+        min-height: 110px;
+        padding: 14px;
+    }
+}
+
+/* ---------- Reduced Motion Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .calculator-button {
+        transition: none;
+    }
+
+    .calculator-button:hover,
+    .calculator-button:active {
+        transform: none;
+    }
+}
