@@ -97,6 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentDisplay = document.getElementById("current-display");
     const previousDisplay = document.getElementById("previous-display");
     const buttons = document.querySelector(".calculator-buttons");
+    const historyList = document.getElementById("history-list");
+    const clearHistoryButton = document.getElementById("clear-history");
 
     // Stop if the calculator elements are not on this page.
     if (!currentDisplay || !previousDisplay || !buttons) {
@@ -264,6 +266,8 @@ document.addEventListener("DOMContentLoaded", () => {
             updateDisplay();
             previousDisplay.textContent = expression;
 
+            await loadHistory();
+
             return true;
 
         } catch (error) {
@@ -278,6 +282,168 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return false;
         }
+    }
+
+    /**
+     * Display a history message.
+     */
+    function showHistoryMessage(message) {
+        if (!historyList) {
+            return;
+        }
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "history-message";
+        paragraph.textContent = message;
+
+        historyList.replaceChildren(paragraph);
+    }
+
+    /**
+     * Display calculation history safely.
+     */
+    function renderHistory(records) {
+        if (!historyList) {
+            return;
+        }
+
+        historyList.replaceChildren();
+
+        if (!records.length) {
+            showHistoryMessage("No calculations yet.");
+
+            if (clearHistoryButton) {
+                clearHistoryButton.disabled = true;
+            }
+
+            return;
+        }
+
+        if (clearHistoryButton) {
+            clearHistoryButton.disabled = false;
+        }
+
+        records.forEach((record) => {
+            const item = document.createElement("div");
+            item.className = "history-item";
+
+            const expression = document.createElement("p");
+            expression.className = "history-expression";
+            expression.textContent = record.expression;
+
+            const result = document.createElement("p");
+            result.className = "history-result";
+            result.textContent = `= ${record.result}`;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "history-delete-button";
+            deleteButton.textContent = "Delete";
+            deleteButton.dataset.historyId = String(record.id);
+            deleteButton.setAttribute(
+                "aria-label",
+                `Delete calculation ${record.expression}`
+            );
+
+            item.append(expression, result, deleteButton);
+            historyList.appendChild(item);
+        });
+    }
+
+    /**
+     * Load recent calculations from the backend.
+     */
+    async function loadHistory() {
+        if (!historyList) {
+            return;
+        }
+
+        showHistoryMessage("Loading calculation history...");
+
+        if (clearHistoryButton) {
+            clearHistoryButton.disabled = true;
+        }
+
+        try {
+            const data = await apiRequest("/api/history");
+
+            if (
+                !data ||
+                data.success !== true ||
+                !Array.isArray(data.history)
+            ) {
+                throw new Error("Unable to retrieve calculation history.");
+            }
+
+            renderHistory(data.history);
+
+        } catch (error) {
+            showHistoryMessage(
+                `Unable to load history: ${error.message}`
+            );
+        }
+    }
+
+    /**
+     * Delete an individual history record.
+     */
+    if (historyList) {
+        historyList.addEventListener("click", async (event) => {
+            const deleteButton = event.target.closest(
+                ".history-delete-button"
+            );
+
+            if (!deleteButton || !historyList.contains(deleteButton)) {
+                return;
+            }
+
+            const historyId = deleteButton.dataset.historyId;
+
+            if (!/^[1-9]\d*$/.test(historyId || "")) {
+                return;
+            }
+
+            deleteButton.disabled = true;
+
+            try {
+                await apiRequest(
+                    `/api/history/${historyId}`,
+                    { method: "DELETE" }
+                );
+
+                await loadHistory();
+
+            } catch (error) {
+                showHistoryMessage(
+                    `Unable to delete calculation: ${error.message}`
+                );
+            }
+        });
+    }
+
+    /**
+     * Clear all calculation history.
+     */
+    if (clearHistoryButton) {
+        clearHistoryButton.addEventListener("click", async () => {
+            clearHistoryButton.disabled = true;
+
+            try {
+                await apiRequest(
+                    "/api/history",
+                    { method: "DELETE" }
+                );
+
+                await loadHistory();
+
+            } catch (error) {
+                showHistoryMessage(
+                    `Unable to clear history: ${error.message}`
+                );
+
+                clearHistoryButton.disabled = false;
+            }
+        });
     }
 
     /**
@@ -373,6 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Initialize the display.
+    // Initialize the calculator and display.
     updateDisplay();
+    loadHistory();
 });
