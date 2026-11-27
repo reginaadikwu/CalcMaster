@@ -362,3 +362,125 @@ main {
         transform: none;
     }
 }
+
+/* ==============================
+   Calculation History
+============================== */
+
+.history-card {
+    width: 100%;
+    margin-top: 24px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.history-header h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.history-header p {
+    margin: 0;
+    color: #a5a5bd;
+    font-size: 0.85rem;
+}
+
+.history-clear-button {
+    padding: 9px 14px;
+    color: #ff8b9a;
+    background: rgba(255, 90, 115, 0.1);
+    border: 1px solid rgba(255, 90, 115, 0.25);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.history-clear-button:hover {
+    background: rgba(255, 90, 115, 0.2);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-message {
+    margin: 0;
+    padding: 18px 10px;
+    color: #a5a5bd;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 5px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+}
+
+.history-expression {
+    margin: 0 0 5px;
+    color: #a5a5bd;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.history-result {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.history-delete-button {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    color: #ff8b9a;
+    background: transparent;
+    border: 1px solid rgba(255, 90, 115, 0.25);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.history-delete-button:hover {
+    background: rgba(255, 90, 115, 0.12);
+}
+
+.history-clear-button:disabled,
+.history-delete-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .history-card {
+        padding: 18px 14px;
+    }
+
+    .history-header {
+        align-items: flex-start;
+    }
+
+    .history-item {
+        padding: 12px;
+    }
+}
