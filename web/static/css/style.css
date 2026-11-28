@@ -484,3 +484,119 @@ main {
         padding: 12px;
     }
 }
+
+/* ==============================
+   Saved Calculations
+============================== */
+
+.saved-calculations-card {
+    width: 100%;
+    margin-top: 24px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+}
+
+.saved-calculations-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.saved-calculations-header h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.saved-calculations-header p {
+    margin: 0;
+    color: #a5a5bd;
+    font-size: 0.85rem;
+}
+
+/* Save form */
+
+.save-calculation-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#saved-calculation-name {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+#saved-calculation-name::placeholder {
+    color: #a5a5bd;
+}
+
+#saved-calculation-name:focus {
+    border-color: #6366f1;
+}
+
+.save-calculation-button {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    color: #ffffff;
+    background: #6366f1;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.save-calculation-button:hover:not(:disabled) {
+    background: #4f46e5;
+}
+
+.save-calculation-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Saved calculations list */
+
+.saved-calculations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.saved-calculation-message {
+    margin: 0;
+    padding: 18px 10px;
+    color: #a5a5bd;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+
+    .saved-calculations-card {
+        padding: 18px 14px;
+    }
+
+    .save-calculation-form {
+        flex-direction: column;
+    }
+
+    .save-calculation-button {
+        width: 100%;
+    }
+}
