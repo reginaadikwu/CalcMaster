@@ -130,6 +130,49 @@
 
     </section>
 
+    <!-- Saved Calculations -->
+    <section class="saved-calculations-card">
+
+        <div class="saved-calculations-header">
+            <div>
+                <h3>Saved Calculations</h3>
+                <p>Keep calculations you want to use again.</p>
+            </div>
+        </div>
+
+        <div class="save-calculation-form">
+
+            <input
+                type="text"
+                id="saved-calculation-name"
+                placeholder="Enter a name for your calculation"
+                maxlength="100"
+                aria-label="Calculation name"
+            >
+
+            <button
+                type="button"
+                id="save-calculation-button"
+                class="save-calculation-button"
+                disabled
+            >
+                Save Calculation
+            </button>
+
+        </div>
+
+        <div
+            id="saved-calculations-list"
+            class="saved-calculations-list"
+            aria-live="polite"
+        >
+            <p class="saved-calculation-message">
+                Loading saved calculations...
+            </p>
+        </div>
+
+    </section>
+
 </section>
 
 {% endblock %}
